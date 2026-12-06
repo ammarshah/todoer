@@ -17,4 +17,25 @@ module CommonHelper
 
     click_button "Continue"
   end
+
+  # Cuprite's `#set` dispatches individual CDP keystroke events for every character,
+  # which exceeds Ferrum's 5-second command timeout on long strings (e.g., 1,000+ chars).
+  # For long text in contenteditable elements, set `textContent` directly and dispatch
+  # a bubbling `InputEvent` so Stimulus `input` actions still fire without timing out.
+  def set_contenteditable_text(field, text)
+    el = find(field)
+
+    if text.length > 100
+      el.execute_script(<<~JS, text)
+        this.focus();
+        this.textContent = arguments[0];
+        this.dispatchEvent(new InputEvent('input', {
+          bubbles: true,
+          data: arguments[0]
+        }));
+      JS
+    else
+      el.set(text)
+    end
+  end
 end

@@ -57,7 +57,7 @@ class AddTodoTest < ApplicationSystemTestCase
   end
 
   def add_todo(title)
-    find(title_field).set(title)
+    set_contenteditable_text(title_field, title)
     find("#todo-submit").click
   end
 

@@ -76,7 +76,7 @@ class EditTodoTest < ApplicationSystemTestCase
     todo = find_incomplete_todo(title)
 
     within(todo) do
-      find(title_field).set(new_title)
+      set_contenteditable_text(title_field, new_title)
     end
   end
 
